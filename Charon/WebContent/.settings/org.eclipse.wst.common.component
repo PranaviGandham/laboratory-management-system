@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+    <wb-module deploy-name="CHARON A Secure Cloud of Clouds System for Storing and Sharing Big Data">
+        <wb-resource deploy-path="/" source-path="/WebContent" tag="defaultRootSource"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src"/>
+        <property name="context-root" value="CHARON_A_Secure_Cloud_of_Clouds_System_for_Storing_and_Sharing_Big_Data"/>
+        <property name="java-output-path" value="/CHARON A Secure Cloud of Clouds System for Storing and Sharing Big Data/build/classes"/>
+    </wb-module>
+</project-modules>

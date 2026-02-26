@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratory Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link 
+href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Major+Mono+Display&display=swap" 
+rel="stylesheet">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+	crossorigin="anonymous">
+
+<style>
+body {
+	background: url("./gallery/1.jpg") no-repeat center center fixed;
+	background-size: cover;
+	font-family: "Josefin Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+	margin: 0;
+	 padding-top: 56px; 
+}
+
+ .form-group {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .form-container {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+        }
+        .submit-btn {
+            animation: bounceIn 2s ease;
+        }
+        @keyframes bounceIn {
+            0%, 20%, 40%, 60%, 80%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+	
+</style>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+	<header>
+		<h1>Laboratory Management System</h1>
+	</header>
+	<nav>
+		<ul class="nav nav-tabs fixed-top" style="background-color: #e3f2fd;">
+			<li class="nav-item"><a class="nav-link" href="./userhome.jsp">Home</a></li>
+			<li class="nav-item"><a class="nav-link" href="Results.html">Results</a></li> 
+
+			<li class="nav-item"><a class="nav-link" href="test.jsp">Tests</a></li>
+			<li class="nav-item"><a class="nav-link" href="logout.jsp">logout</a></li>
+		</ul>
+	</nav>
+
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="form-container">
+                <form id="bloodSugarForm" action="./collectTestInfo.jsp" method="post" onsubmit="combineDataAndSubmit(event, 'Blood Sugar Test')">
+                    <input type="hidden" name="test_type" value="Blood Sugar Test">
+                    
+                    <div class="form-group">
+                        <label for="fasting">Are you fasting?</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" id="fastingYes" name="fasting" value="Yes">
+                            <label class="form-check-label" for="fastingYes">Yes</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" id="fastingNo" name="fasting" value="No">
+                            <label class="form-check-label" for="fastingNo">No</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="last_meal">Last Meal Time:</label>
+                        <input type="text" class="form-control" id="last_meal" name="last_meal">
+                    </div>
+                    
+                    <!-- Hidden input field to store combined data -->
+                    <input type="hidden" id="combined_data_blood" name="combined_data">
+                    
+                    <button type="submit" class="btn btn-primary submit-btn">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function combineDataAndSubmit(event, testType) {
+        // Prevent form submission
+        event.preventDefault();
+        
+        // Get form input values
+        let fasting = document.querySelector('input[name="fasting"]:checked') ? document.querySelector('input[name="fasting"]:checked').value : '';
+        let lastMeal = document.getElementById('last_meal').value;
+        
+        // Combine data into a single string
+        let combinedData = `Test Type: ${testType}, Fasting: ${fasting}, Last Meal: ${lastMeal}`;
+        
+        // Set combined data into hidden input field
+        document.getElementById('combined_data_blood').value = combinedData;
+        
+        // Submit the form
+        document.getElementById('bloodSugarForm').submit();
+    }
+</script>
+
+
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+		crossorigin="anonymous"></script>
+	<script
+		src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+		integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+		crossorigin="anonymous"></script>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+		integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
+		crossorigin="anonymous"></script>
+</body>
+</html>
